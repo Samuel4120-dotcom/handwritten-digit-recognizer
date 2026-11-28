@@ -1,20 +1,3 @@
-"""
-Digit Studio
-
-Run from the project root:
-    streamlit run app.py
-
-Expected layout:
-    app.py
-    preprocess.py              (must define preprocess_for_cnn)
-    models/cnn_model.keras
-    models/baseline_model.pkl
-
-Install:
-    pip install streamlit streamlit-drawable-canvas numpy joblib tensorflow scikit-learn
-(pin the versions you tested with in requirements.txt)
-"""
-
 from pathlib import Path
 from html import escape
 import hashlib
