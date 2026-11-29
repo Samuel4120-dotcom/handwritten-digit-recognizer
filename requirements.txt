@@ -1,0 +1,20 @@
+# Runtime dependencies for the Handwritten Digit Recognizer.
+# Python 3.11 is required (scikit-learn, keras, streamlit, pillow and
+# matplotlib at these versions no longer support Python 3.9 or 3.10).
+#
+# Install with:  python -m pip install -r requirements.txt
+#
+# Versions are pinned exactly so that every teammate, the CI runner and the
+# saved model files use the same libraries. A model saved with one version of
+# Keras or scikit-learn is not guaranteed to load with another one, so if you
+# upgrade these packages, upgrade them together and re-save the models.
+
+tensorflow==2.21.0
+keras==3.15.1                      # installed by TensorFlow; pinned because it reads and writes models/cnn_model.keras
+scikit-learn==1.9.1                # models/baseline_model.pkl only loads reliably with the version that saved it
+joblib==1.6.0
+numpy==2.4.6                       # numpy 2.5+ requires Python 3.12
+streamlit==1.67.0
+streamlit-drawable-canvas==0.13.0  # requires streamlit>=1.53
+pillow==13.0.0
+matplotlib==3.11.2

@@ -1,2 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Trained models and charts are binary: never convert line endings, show a
+# text diff or attempt a text merge (a conflicted model file is corrupted).
+*.pkl    binary
+*.joblib binary
+*.keras  binary
+*.h5     binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
