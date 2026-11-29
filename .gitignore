@@ -179,3 +179,65 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# ===================================================================
+# Project rules for the Handwritten Digit Recognizer
+# (scripts/check_repo.py fails CI if a tracked file matches any rule)
+# ===================================================================
+
+# Jupyter notebooks: keep experiments local, deliverables are .py scripts
+*.ipynb
+
+# Raw datasets: keras.datasets.mnist.load_data() downloads MNIST into
+# ~/.keras/datasets on each computer, so it never belongs in the repository
+data/
+datasets/
+*.npz
+*-ubyte
+*-ubyte.gz
+mnist*.csv
+
+# Temporary and operating system files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment variables, credentials and Streamlit secrets
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials*.json
+
+# Personal IDE settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Personal coding-agent configuration
+.claude/
+.codex/
+.gemini/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.continue/
+.aider*
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# Required deliverables must stay trackable. These rules come last so they
+# also override a teammate's personal global ignore file.
+!models/
+!models/*.pkl
+!models/*.keras
+!results/
+!results/*.png
