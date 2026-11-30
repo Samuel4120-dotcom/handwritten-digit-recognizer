@@ -1,17 +1,10 @@
-"""
-evaluate.py  (Pair 5)
-Tests the Baseline (classical ML) and CNN models on the 10,000 MNIST test
-images, prints accuracy, and saves confusion matrices into results/.
 
-Run from the project root:
-    python evaluate.py
-"""
 
 import os
 
 import joblib
 import matplotlib
-matplotlib.use("Agg")  # save charts to files without needing a display
+matplotlib.use("Agg")  
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import (
