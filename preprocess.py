@@ -1,16 +1,3 @@
-"""
-preprocess.py - Image cleaner for the Handwritten Digit Recognizer (Pair 1)
-
-Turns a messy mouse drawing into a clean image that matches MNIST:
-  - grayscale
-  - white ink on a solid black background
-  - 28 x 28 pixels
-  - pixel values are decimals between 0 and 1
-
-Two output shapes:
-  - mode="2d"   -> (28, 28)  square grid  (for the CNN / deep learning model)
-  - mode="flat" -> (784,)    one flat row (for the classical ML model)
-"""
 
 import numpy as np
 from PIL import Image
@@ -115,7 +102,6 @@ def preprocess_for_classical(image):
 
 
 def is_blank(image):
-    """True if nothing was drawn (the app can warn the user instead of predicting)."""
     return preprocess(image).max() == 0
 
 
