@@ -19,37 +19,40 @@ st.write("Draw a single digit (**0–9**) inside the black box below and click *
 @st.cache_resource
 def load_models():
     cnn = None
-    baseline = None
+    rf = None
+    knn = None
 
     if os.path.exists("models/cnn_model.keras"):
         cnn = keras.models.load_model("models/cnn_model.keras")
 
-    if os.path.exists("models/baseline_model.pkl"):
-        baseline = joblib.load("models/baseline_model.pkl")
+    if os.path.exists("models/rf_model.pkl"):
+        rf = joblib.load("models/rf_model.pkl")
 
-    return cnn, baseline
+    if os.path.exists("models/knn_model.pkl"):
+        knn = joblib.load("models/knn_model.pkl")
 
-cnn_model, baseline_model = load_models()
+    return cnn, rf, knn
+
+cnn_model, rf_model, knn_model = load_models()
 
 st.sidebar.header("⚙️ Model Settings")
 
-available_models = []
+model_options = {}
 if cnn_model is not None:
-    available_models.append("CNN Model (Deep Learning)")
-if baseline_model is not None:
-    available_models.append("Baseline Model (Classical ML)")
+    model_options["CNN Model (Deep Learning)"] = ("cnn", cnn_model)
+if rf_model is not None:
+    model_options["Random Forest (Classical ML)"] = ("classical", rf_model)
+if knn_model is not None:
+    model_options["K-Nearest Neighbors (Classical ML)"] = ("classical", knn_model)
 
-if not available_models:
-    st.error("No trained models found in the 'models/' folder yet. Please check models/cnn_model.keras.")
+if not model_options:
+    st.error("No trained models found in the 'models/' folder yet.")
     st.stop()
 
 selected_model_name = st.sidebar.selectbox(
     "Choose Prediction Model:",
-    available_models
+    list(model_options.keys())
 )
-
-if baseline_model is None:
-    st.sidebar.info("ℹ️ Classical ML baseline model will automatically appear here once Pair 2 pushes `baseline_model.pkl`.")
 
 show_debug_image = st.sidebar.checkbox("Show 28×28 image sent to model", value=True)
 
@@ -79,14 +82,16 @@ with col2:
         if raw_img is None or is_blank(raw_img):
             st.warning("Please draw a digit in the black box first!")
         else:
-            if selected_model_name == "CNN Model (Deep Learning)":
+            model_type, active_model = model_options[selected_model_name]
+
+            if model_type == "cnn":
                 clean_2d = preprocess_for_cnn(raw_img)
                 model_input = clean_2d.reshape(1, 28, 28, 1)
-                probabilities = cnn_model.predict(model_input, verbose=0)[0]
+                probabilities = active_model.predict(model_input, verbose=0)[0]
             else:
                 clean_flat = preprocess_for_classical(raw_img)
                 model_input = clean_flat.reshape(1, 784)
-                probabilities = baseline_model.predict_proba(model_input)[0]
+                probabilities = active_model.predict_proba(model_input)[0]
 
             predicted_digit = int(np.argmax(probabilities))
             confidence = float(np.max(probabilities)) * 100
@@ -105,3 +110,4 @@ with col2:
                 preview = preprocess_for_cnn(raw_img)
                 st.caption("What the model actually sees (28×28 centered):")
                 st.image(preview, width=112, clamp=True)
+                
