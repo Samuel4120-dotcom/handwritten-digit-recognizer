@@ -110,4 +110,3 @@ with col2:
                 preview = preprocess_for_cnn(raw_img)
                 st.caption("What the model actually sees (28×28 centered):")
                 st.image(preview, width=112, clamp=True)
-                
