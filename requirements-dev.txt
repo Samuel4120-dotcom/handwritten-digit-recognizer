@@ -1,5 +1,1 @@
-# Everything in requirements.txt plus the tools used to run the tests.
-# Install with:  python -m pip install -r requirements-dev.txt
 
--r requirements.txt
-pytest==9.2.0
